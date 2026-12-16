@@ -4,7 +4,7 @@
 
 <h1 align="center">Apple Music Track Lookup</h1>
 
-<p align="center">Look up an Apple Music track in the store of one specific country, in the browser or from a script.</p>
+<p align="center">Look up an Apple Music track in the store of one specific country, in the browser or from a script, and read your own listening history from Apple's data archive.</p>
 
 <p align="center"><a href="https://troubleshooting.tools/lookup/apple/track"><b>Open the tool</b></a> &nbsp;·&nbsp; <a href="https://troubleshooting.tools/docs/apple-music-track-lookup">Documentation</a> &nbsp;·&nbsp; <a href="https://disisto.de/project-apple-music-lookup">Project page</a></p>
 
@@ -16,6 +16,7 @@
 - [On the web page](#on-the-web-page)
 - [What it accepts](#what-it-accepts)
 - [Links you can share](#links-you-can-share)
+- [Your listening history](#your-listening-history)
 - [One number, many stores](#one-number-many-stores)
 - [From the command line](#from-the-command-line)
 - [Errors](#errors)
@@ -32,8 +33,11 @@
 - Album numbers and items that are not songs, such as music videos, get a message of their own instead of a vague "not found".
 - Lists names, genre and release date, the position on the release, duration, explicitness and streamability, plus the numbers of track, album and artist.
 - Each lookup has its own address, and shared links carry the track in their preview.
+- A second tab reads the archive Apple sends from privacy.apple.com: top tracks, artists and listening time for every year, with CSV downloads. The archive is read in the browser and never uploaded.
 
 ## On the web page
+
+The page has two tabs: **Track ID**, the lookup described here, and **Listening history**, described [below](#your-listening-history).
 
 1. Open <https://troubleshooting.tools/lookup/apple/track>.
 2. Paste into **Track ID or Apple Music link** a number such as `617154366` or an address copied from Apple Music.
@@ -75,6 +79,25 @@ https://troubleshooting.tools/lookup/apple/track/de/%s
 ```
 
 Replace `de` with the store you work with most. Typing `am 617154366` then opens the lookup in that store.
+
+## Your listening history
+
+The second tab, <https://troubleshooting.tools/lookup/apple/track/history>, reads the record Apple keeps of every song played with Apple Music and adds it up.
+
+1. Sign in at [privacy.apple.com](https://privacy.apple.com), choose **Request a copy of your data** and tick **Apple Media Services information**. Apple sends a download link when the copy is ready, which can take several days.
+2. Drop part 1 of the download onto the field. `Apple_Media_Services.zip` from inside it, or `Apple Music - Play History Daily Tracks.csv` itself, work as well.
+3. Pick all years or one, and switch between four tables:
+
+| Table | What it shows |
+|---|---|
+| **Tracks** | plays, listening time, skips, first and last day played, per track |
+| **Artists** | the same per artist, with the number of tracks |
+| **Years** | listening time as a bar, plays, share of skips, top track and top artist |
+| **Devices** | listening time per device, such as iPhone, Mac or Sonos |
+
+Every table downloads as CSV. The track table carries the Apple Music ID of each track, the number the lookup and the API take.
+
+Reading the archive sends no request, neither to the site nor to Apple: titles, artists, plays and times are all in Apple's file. Only a click on a track in the tables looks that one track up, in the first tab, and Back returns to the history as it was.
 
 ## One number, many stores
 
@@ -229,6 +252,7 @@ console.log(t.error ?? `${t.trackName} (${t.collectionName}), streamable: ${t.is
 
 - Your browser sends only the track number and the country to the site. The server asks Apple's public lookup service, and the cover is delivered by the site as well.
 - There are no previews, no embeds and no map; leaving for Apple Music always needs a confirmation first.
+- A listening history is read inside your browser, and only the play history is taken from the archive. Nothing is uploaded or stored; the payment details, device identifiers and IP addresses that are also in Apple's archive are not read.
 - The tool sets no cookies.
 
 ## Good to know
